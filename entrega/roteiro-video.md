@@ -14,4 +14,4 @@ Link do app: https://leoouu.github.io/campus-ar/
 | 4:00–4:20 | Botão Calibrar | Explicar que, em frente ao prédio, "Salvar aqui" grava a coordenada real e o ajuste da bússola corrige desvios. |
 | 4:20–4:40 | Encerramento | "Limitações: precisão do GPS, de 3 a 10 m. Obrigado!" |
 
-**Antes de gravar:** faça a calibração dos 10 pontos (Calibrar → Salvar aqui em frente a cada um), toque em Exportar JSON e substitua `app/points.json` no repositório, para que todos do grupo usem as coordenadas corretas.
+**Antes de gravar:** as coordenadas já vêm do OpenStreetMap. No campus, confira se cada pino aparece sobre o prédio certo. Se algum estiver deslocado, fique em frente a ele e use Calibrar → Salvar aqui. Se a direção de todos estiver girada, ajuste a "Correção da bússola".

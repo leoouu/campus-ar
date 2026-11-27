@@ -19,7 +19,7 @@ const CFG = {
   gpsSmoothing: 5,         // nº de leituras de GPS usadas na média
   storageKey: 'campusar.v1',
   // Ponto inicial do modo simulação (entrada do campus)
-  simStart: { lat: -23.21680, lon: -46.89300 },
+  simStart: { lat: -23.21580, lon: -46.89200 },
 };
 
 const R_EARTH = 6378137;
