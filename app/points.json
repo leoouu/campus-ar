@@ -8,6 +8,9 @@
     { "id": "predio4",  "name": "Prédio 4",                "lat": -23.21330, "lon": -46.89250, "color": "#e53935" },
     { "id": "biblio",   "name": "Biblioteca",              "lat": -23.21450, "lon": -46.89050, "color": "#e53935" },
     { "id": "admin",    "name": "Prédio Administrativo",   "lat": -23.21500, "lon": -46.89120, "color": "#e53935" },
-    { "id": "anfi",     "name": "Anfiteatro",              "lat": -23.21600, "lon": -46.89350, "color": "#e53935" }
+    { "id": "anfi",     "name": "Anfiteatro",              "lat": -23.21600, "lon": -46.89350, "color": "#e53935" },
+    { "id": "cantina1", "name": "Cantina 1",               "lat": -23.21520, "lon": -46.89150, "color": "#e53935" },
+    { "id": "cantina2", "name": "Cantina 2",               "lat": -23.21440, "lon": -46.89230, "color": "#e53935" },
+    { "id": "cantina3", "name": "Cantina 3",               "lat": -23.21300, "lon": -46.89100, "color": "#e53935" }
   ]
 }

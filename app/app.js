@@ -394,7 +394,12 @@ function updateHud() {
        <div class="near-dist">${fmtDist(n.dist)}</div>`;
 }
 
-const initials = (name) => (name.match(/\d+/)?.[0] ?? name.split(' ').map((w) => w[0]).join('').slice(0, 2)).toUpperCase();
+// "Prédio 3" -> "3" · "Cantina 2" -> "C2" · "Prédio Administrativo" -> "PA"
+const initials = (name) => {
+  const num = name.match(/\d+/)?.[0];
+  if (num) return name.startsWith('Prédio') ? num : name[0].toUpperCase() + num;
+  return name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+};
 
 function renderList() {
   const h = currentHeading();

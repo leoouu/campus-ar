@@ -36,7 +36,7 @@
 
 <h2>1. Objetivo</h2>
 <p>Desenvolver um aplicativo de Realidade Aumentada <b>markerless</b> (sem marcadores impressos) que, usando a câmera do celular, o GPS e a bússola, exibe sobre a imagem real a localização de cada prédio do campus com um <b>marcador 3D (map_pin.fbx)</b> e o <b>nome do prédio logo acima</b>, além da distância até ele.</p>
-<p>Pontos mapeados (todos com pelo menos 50 m de distância entre si): <b>Prédio 1, Prédio 2, Prédio 3, Prédio 4, Biblioteca, Prédio Administrativo e Anfiteatro</b>.</p>
+<p>Pontos mapeados (10), todos localizáveis a partir de pelo menos 50 m de distância: <b>Prédio 1, Prédio 2, Prédio 3, Prédio 4, Biblioteca, Prédio Administrativo, Anfiteatro e as três Cantinas</b>.</p>
 
 <h2>2. Por que “markerless”?</h2>
 <p>Na RA baseada em marcador, o conteúdo virtual é ancorado a uma imagem impressa (QR/Hiro). Aqui não há marcador: a ancoragem é feita por <b>geolocalização</b>. O app sabe onde o usuário está (GPS) e para onde a câmera aponta (bússola + giroscópio/acelerômetro) e, com isso, calcula onde cada prédio deve aparecer na tela. Essa técnica é chamada de <i>location-based AR</i>.</p>
@@ -115,6 +115,9 @@ z (−Norte) = −Δlatitude · R            (R = 6.378.137 m)</pre>
   <tr><td>biblio</td><td>Biblioteca</td><td>-23.21450</td><td>-46.89050</td></tr>
   <tr><td>admin</td><td>Prédio Administrativo</td><td>-23.21500</td><td>-46.89120</td></tr>
   <tr><td>anfi</td><td>Anfiteatro</td><td>-23.21600</td><td>-46.89350</td></tr>
+  <tr><td>cantina1</td><td>Cantina 1 (ao lado do Prédio Administrativo)</td><td>-23.21520</td><td>-46.89150</td></tr>
+  <tr><td>cantina2</td><td>Cantina 2 (ao lado do Prédio 3)</td><td>-23.21440</td><td>-46.89230</td></tr>
+  <tr><td>cantina3</td><td>Cantina 3 (atrás do Prédio 3, perto do bosque)</td><td>-23.21300</td><td>-46.89100</td></tr>
 </table>
 <p class="note">Coordenadas iniciais estimadas a partir da área do Campus Prof. Pedro C. Fornari (Jundiaí/SP) no OpenStreetMap. Antes da gravação do vídeo, recomenda-se calibrá-las em campo pelo próprio app e atualizar esta tabela.</p>
 
