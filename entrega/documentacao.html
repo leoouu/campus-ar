@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Campus AR – Documentação do Projeto</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1b2430; font-size: 11pt; line-height: 1.5; }
+  h1 { color: #0b4a8b; font-size: 22pt; margin: 0 0 4px; }
+  h2 { color: #0b4a8b; border-bottom: 3px solid #f9c21a; padding-bottom: 3px; margin-top: 22px; font-size: 14pt; }
+  h3 { font-size: 11.5pt; margin: 14px 0 4px; }
+  .capa { border-left: 8px solid #0b4a8b; padding: 8px 16px; margin-bottom: 18px; }
+  .capa p { margin: 2px 0; color: #4a5565; }
+  table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 6px 0; }
+  th, td { border: 1px solid #cfd7e2; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #0b4a8b; color: #fff; }
+  tr:nth-child(even) td { background: #f3f6fa; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+  pre { background: #f3f6fa; border: 1px solid #dbe2eb; border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; }
+  .figs { display: flex; gap: 10px; }
+  .figs figure { flex: 1; margin: 0; }
+  .figs img { width: 100%; max-height: 120mm; object-fit: contain; border: 1px solid #cfd7e2; border-radius: 6px; }
+  figcaption { font-size: 9pt; color: #5b6675; text-align: center; }
+  .note { background: #fff8db; border-left: 4px solid #f9c21a; padding: 6px 10px; font-size: 10pt; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <h1>Campus AR – Realidade Aumentada Markerless</h1>
+  <p><b>Atividade 03 – MRVA</b> · Grupo Anchieta · Prof. Clayton Valdo</p>
+  <p>Integrantes: ______________________________________________</p>
+  <p>Data: novembro/2026</p>
+</div>
+
+<h2>1. Objetivo</h2>
+<p>Desenvolver um aplicativo de Realidade Aumentada <b>markerless</b> (sem marcadores impressos) que, usando a câmera do celular, o GPS e a bússola, exibe sobre a imagem real a localização de cada prédio do campus com um <b>marcador 3D (map_pin.fbx)</b> e o <b>nome do prédio logo acima</b>, além da distância até ele.</p>
+<p>Pontos mapeados (todos com pelo menos 50 m de distância entre si): <b>Prédio 1, Prédio 2, Prédio 3, Prédio 4, Biblioteca, Prédio Administrativo e Anfiteatro</b>.</p>
+
+<h2>2. Por que “markerless”?</h2>
+<p>Na RA baseada em marcador, o conteúdo virtual é ancorado a uma imagem impressa (QR/Hiro). Aqui não há marcador: a ancoragem é feita por <b>geolocalização</b>. O app sabe onde o usuário está (GPS) e para onde a câmera aponta (bússola + giroscópio/acelerômetro) e, com isso, calcula onde cada prédio deve aparecer na tela. Essa técnica é chamada de <i>location-based AR</i>.</p>
+
+<h2>3. Tecnologias</h2>
+<table>
+  <tr><th>Tecnologia</th><th>Uso no projeto</th></tr>
+  <tr><td>HTML5 / CSS3 / JavaScript (ES Modules)</td><td>Aplicação web (WebAR) – roda no navegador do celular, sem instalação.</td></tr>
+  <tr><td>three.js 0.160</td><td>Motor 3D: cena, câmera virtual, luzes, renderização WebGL transparente sobre o vídeo.</td></tr>
+  <tr><td>FBXLoader (three.js addons)</td><td>Carrega o modelo 3D <code>map_pin.fbx</code> fornecido.</td></tr>
+  <tr><td>MediaDevices.getUserMedia</td><td>Abre a câmera traseira e a usa como fundo da cena.</td></tr>
+  <tr><td>Geolocation API (watchPosition)</td><td>Posição do usuário em tempo real (alta precisão).</td></tr>
+  <tr><td>DeviceOrientation API</td><td>Rumo (bússola) e inclinação do aparelho para orientar a câmera virtual.</td></tr>
+  <tr><td>localStorage</td><td>Guarda a calibração feita em campo (coordenadas, ajuste da bússola).</td></tr>
+  <tr><td>Hospedagem HTTPS (GitHub Pages / Vercel)</td><td>Câmera, GPS e sensores só funcionam em HTTPS.</td></tr>
+</table>
+
+<h2>4. Estrutura de pastas</h2>
+<pre>app/
+├── index.html       → telas (início, HUD, lista de locais, calibração) e importmap do three.js
+├── style.css        → layout responsivo para celular
+├── app.js           → toda a lógica de RA (descrita na seção 5)
+├── points.json      → cadastro dos pontos (nome, latitude, longitude)
+└── models/
+    └── map_pin.fbx  → marcador 3D fornecido pelo professor
+entrega/
+├── documentacao.pdf → este documento
+├── entrega.html     → link para o projeto na nuvem
+└── roteiro-video.md → roteiro para gravação do vídeo MP4</pre>
+
+<h2>5. Funcionamento (app.js)</h2>
+<h3>5.1 Fluxo geral</h3>
+<pre>Usuário toca "Iniciar RA"
+  → pede permissão de sensores (iOS) → abre câmera traseira
+  → inicia GPS (watchPosition) e bússola (deviceorientationabsolute)
+  → a cada quadro (requestAnimationFrame):
+       1. converte posição do usuário e dos prédios para metros (plano local)
+       2. posiciona os marcadores 3D e atualiza o rótulo "Nome / distância"
+       3. gira a câmera virtual conforme a orientação do celular
+       4. renderiza a cena 3D por cima do vídeo da câmera</pre>
+
+<h3>5.2 Conversão de coordenadas (GPS → metros)</h3>
+<p>A primeira leitura do GPS vira a origem de um plano local (Leste-Norte). Para distâncias de centenas de metros a aproximação equiretangular é suficiente:</p>
+<pre>x (Leste)  = Δlongitude · cos(latitude₀) · R
+z (−Norte) = −Δlatitude · R            (R = 6.378.137 m)</pre>
+<p>A distância exibida usa a fórmula de <b>Haversine</b> e o rumo (azimute) até cada prédio é calculado para indicar “à frente / à esquerda / à direita”.</p>
+
+<h3>5.3 Orientação da câmera</h3>
+<p>Os ângulos <code>alpha</code> (bússola), <code>beta</code> e <code>gamma</code> (inclinação) do evento <code>deviceorientationabsolute</code> (Android) ou <code>webkitCompassHeading</code> (iOS) são convertidos num quaternion (Euler ‘YXZ’ + correção de −90° em X + rotação da tela). A câmera virtual recebe esse quaternion com suavização (<i>slerp</i>), então olhar para o Norte no mundo real = olhar para −Z na cena.</p>
+
+<h3>5.4 Marcador e rótulo</h3>
+<ul>
+  <li>O <code>map_pin.fbx</code> é carregado uma vez, normalizado para 1 unidade de altura com a ponta no chão e clonado para cada prédio (material vermelho, rotação contínua e leve flutuação).</li>
+  <li>O <b>nome do prédio</b> fica logo acima do pino, num <i>sprite</i> (sempre virado para a câmera) desenhado em canvas, com a distância em amarelo.</li>
+  <li>O tamanho do marcador é proporcional à distância (<code>escala = distância × 0,06</code>), para que um prédio a 50 m ou a 500 m continue legível.</li>
+  <li>Marcadores além da distância máxima (padrão 1 km, ajustável) ou a menos de 6 m ficam ocultos; a menos de 15 m o app mostra “Você está no …”.</li>
+</ul>
+
+<h3>5.5 Precisão e calibração</h3>
+<ul>
+  <li>As leituras de GPS são suavizadas pela média das 5 últimas.</li>
+  <li><b>Modo Calibrar:</b> em frente a cada prédio, toque em “Salvar aqui” para gravar a coordenada real. O botão “Exportar JSON” gera um novo <code>points.json</code> para publicar.</li>
+  <li>Controle deslizante de ajuste da bússola (±180°) para compensar interferência magnética.</li>
+</ul>
+
+<h3>5.6 Modo simulação</h3>
+<p>Para testar e demonstrar no computador (sem sensores): <code>index.html?sim</code>. Arrastar o mouse gira a visão, W/S anda 5 m (Shift = 20 m), A/D vira. Também aceita <code>?sim&amp;lat=…&amp;lon=…</code>.</p>
+
+<h2>6. Pontos mapeados (points.json)</h2>
+<table>
+  <tr><th>ID</th><th>Nome</th><th>Latitude</th><th>Longitude</th></tr>
+  <tr><td>predio1</td><td>Prédio 1</td><td>-23.21550</td><td>-46.89200</td></tr>
+  <tr><td>predio2</td><td>Prédio 2</td><td>-23.21420</td><td>-46.88980</td></tr>
+  <tr><td>predio3</td><td>Prédio 3</td><td>-23.21400</td><td>-46.89170</td></tr>
+  <tr><td>predio4</td><td>Prédio 4</td><td>-23.21330</td><td>-46.89250</td></tr>
+  <tr><td>biblio</td><td>Biblioteca</td><td>-23.21450</td><td>-46.89050</td></tr>
+  <tr><td>admin</td><td>Prédio Administrativo</td><td>-23.21500</td><td>-46.89120</td></tr>
+  <tr><td>anfi</td><td>Anfiteatro</td><td>-23.21600</td><td>-46.89350</td></tr>
+</table>
+<p class="note">Coordenadas iniciais estimadas a partir da área do Campus Prof. Pedro C. Fornari (Jundiaí/SP) no OpenStreetMap. Antes da gravação do vídeo, recomenda-se calibrá-las em campo pelo próprio app e atualizar esta tabela.</p>
+
+<h2 class="pb">7. Telas</h2>
+<div class="figs">
+  <figure><img src="img/tela-ra.jpg"><figcaption>Visão de RA (modo simulação): marcadores com nome e distância</figcaption></figure>
+  <figure><img src="img/tela-lista.jpg"><figcaption>Lista de locais com distância, rumo e direção relativa</figcaption></figure>
+</div>
+
+<h2>8. Como executar</h2>
+<ol>
+  <li>Publicar a pasta <code>app/</code> em um servidor HTTPS (GitHub Pages ou Vercel).</li>
+  <li>Abrir o link no celular (Chrome no Android ou Safari no iOS), tocar em <b>Iniciar RA</b> e permitir câmera, localização e sensores.</li>
+  <li>Segurar o celular em pé e girar: os marcadores aparecem na direção de cada prédio.</li>
+  <li>Teste local: <code>npx http-server app -p 8080</code> e acessar <code>http://localhost:8080/?sim</code>.</li>
+</ol>
+
+<h2>9. Limitações e melhorias futuras</h2>
+<ul>
+  <li>O GPS de celulares tem erro típico de 3–10 m e a bússola pode desviar perto de estruturas metálicas; por isso foram criados a calibração e o ajuste manual.</li>
+  <li>Não há oclusão: um marcador atrás de um prédio continua visível.</li>
+  <li>Melhorias: integração com WebXR/ARCore Geospatial (VPS) para precisão centimétrica, rotas até o prédio e informações de cada bloco ao tocar no marcador.</li>
+</ul>
+
+</body>
+</html>

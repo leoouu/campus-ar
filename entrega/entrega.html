@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividade 03 – Campus AR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Mesmos tokens do app (app/style.css) */
+  :root {
+    --color-brand: #0b4a8b; --color-brand-strong: #062a52; --blue-500: #1f6fc4; --blue-50: #eaf2fb;
+    --color-accent: #f9c21a; --color-text: #121a24; --color-text-muted: #6b7685; --surface-muted: #f2f5f9;
+    --radius-md: 12px; --radius-lg: 20px; --shadow-lg: 0 18px 50px rgba(6,20,40,.35);
+    --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; font-family: var(--font-family); color: var(--color-text);
+    background:
+      radial-gradient(120% 70% at 85% 0%, rgba(249,194,26,.28), transparent 60%),
+      radial-gradient(90% 60% at 0% 100%, rgba(31,111,196,.55), transparent 60%),
+      linear-gradient(160deg, var(--color-brand), var(--color-brand-strong));
+  }
+  .card { background: #fff; width: 100%; max-width: 560px; border-radius: var(--radius-lg); padding: 32px 24px 24px; box-shadow: var(--shadow-lg); }
+  .eyebrow { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-brand); }
+  h1 { margin: 4px 0 6px; font-size: 2rem; letter-spacing: -.02em; }
+  .meta { margin: 0 0 20px; color: var(--color-text-muted); font-size: .9rem; }
+  .links { display: grid; gap: 8px; margin-bottom: 24px; }
+  .link { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--radius-md); text-decoration: none;
+    background: var(--surface-muted); color: var(--color-text); transition: background .2s; }
+  .link:hover { background: var(--blue-50); }
+  .link.primary { background: var(--color-brand); color: #fff; }
+  .link.primary:hover { background: var(--blue-500); }
+  .link b { display: block; }
+  .link small { display: block; font-size: .8rem; opacity: .75; }
+  .link svg { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  h2 { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 8px; }
+  ol { margin: 0 0 20px; padding-left: 20px; line-height: 1.6; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { padding: 6px 10px; border-radius: 999px; background: #fff8db; color: #7a5a00; font-weight: 600; font-size: .78rem; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Atividade 03 · Realidade Aumentada Markerless</p>
+    <h1>Campus AR</h1>
+    <p class="meta">Grupo Anchieta · Prof. Clayton Valdo · Integrantes: ______________________</p>
+
+    <div class="links">
+      <a class="link primary" href="https://leoouu.github.io/campus-ar/">
+        <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <div><b>Abrir o app</b><small>No celular, com câmera e GPS</small></div>
+      </a>
+      <a class="link" href="https://leoouu.github.io/campus-ar/?sim">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <div><b>Modo simulação</b><small>Para testar no computador</small></div>
+      </a>
+      <a class="link" href="https://github.com/leoouu/campus-ar">
+        <svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+        <div><b>Código-fonte completo</b><small>Repositório do projeto</small></div>
+      </a>
+    </div>
+
+    <h2>Como usar</h2>
+    <ol>
+      <li>Abra o link no celular (Chrome no Android ou Safari no iOS).</li>
+      <li>Toque em <b>Iniciar RA</b> e permita câmera, localização e sensores.</li>
+      <li>Aponte o celular pelo campus: cada prédio aparece com o marcador e o nome logo acima.</li>
+    </ol>
+
+    <h2>Pontos mapeados</h2>
+    <div class="tags"><span>Prédio 1</span><span>Prédio 2</span><span>Prédio 3</span><span>Prédio 4</span><span>Biblioteca</span><span>Prédio Administrativo</span><span>Anfiteatro</span></div>
+  </main>
+</body>
+</html>
