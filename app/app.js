@@ -194,7 +194,7 @@ function roundRect(ctx, x, y, w, h, r) {
 // 7. Pontos de interesse
 // ---------------------------------------------------------------------
 async function loadPoints() {
-  const data = await fetch(CFG.pointsUrl).then((r) => r.json());
+  const data = await fetch(CFG.pointsUrl, { cache: 'no-store' }).then((r) => r.json());
   state.defaults = data.points.map((p) => ({ ...p }));
   const saved = readStore();
   const overrides = saved.points || {};
